@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>개인정보처리방침 – 다정한 나무 키우기</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:         #f7faf5;
+    --surface:    #ffffff;
+    --border:     #e3e9dc;
+    --accent:     #2f6f3e;
+    --accent-lt:  #eaf4e8;
+    --text:       #1a1f16;
+    --sub:        #52594b;
+    --muted:      #92998a;
+    --tag-bg:     #f1f5ec;
+    --serif:      'Noto Serif KR', serif;
+    --sans:       'Noto Sans KR', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    font-size: 15px;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--surface);
+    border-bottom: 2px solid var(--accent);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 62px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+  }
+  .logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -.02em;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .logo-icon { font-size: 1.4rem; }
+  .header-meta {
+    font-size: .75rem;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #14200f 0%, #1f3a1a 55%, #2f6f3e 100%);
+    color: #fff;
+    padding: 4rem 2rem 3.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-label {
+    display: inline-block;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 2rem;
+    padding: .3rem 1rem;
+    font-size: .75rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    font-weight: 500;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 5vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: .8rem;
+    letter-spacing: -.03em;
+  }
+  .hero p {
+    font-size: .9rem;
+    opacity: .8;
+    font-weight: 300;
+    max-width: 480px;
+    margin: 0 auto 1.5rem;
+  }
+  .hero-dates {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .hero-date-item {
+    background: rgba(255,255,255,.1);
+    border-radius: .5rem;
+    padding: .4rem .9rem;
+    font-size: .78rem;
+    font-weight: 400;
+  }
+  .hero-date-item strong { color: #cdeec0; font-weight: 600; }
+
+  /* ── LAYOUT ── */
+  .wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 5rem;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  /* ── TOC ── */
+  .toc {
+    position: sticky;
+    top: 82px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: .75rem;
+    padding: 1.2rem 1rem;
+    box-shadow: 0 1px 6px rgba(0,0,0,.04);
+  }
+  .toc-title {
+    font-family: var(--serif);
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: .9rem;
+    padding-bottom: .6rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .toc ol {
+    list-style: none;
+    counter-reset: toc;
+  }
+  .toc ol li {
+    counter-increment: toc;
+    margin-bottom: .35rem;
+  }
+  .toc ol li a {
+    text-decoration: none;
+    color: var(--sub);
+    font-size: .78rem;
+    line-height: 1.4;
+    display: flex;
+    gap: .4rem;
+    transition: color .2s;
+    font-weight: 400;
+  }
+  .toc ol li a::before {
+    content: counter(toc, decimal-leading-zero);
+    color: var(--muted);
+    font-size: .7rem;
+    min-width: 1.4rem;
+    font-weight: 600;
+    font-family: 'Courier New', monospace;
+  }
+  .toc ol li a:hover { color: var(--accent); }
+
+  /* ── MAIN CONTENT ── */
+  .content { min-width: 0; }
+
+  .label-pill {
+    display: inline-block;
+    background: var(--accent-lt);
+    color: var(--accent);
+    border-radius: 2rem;
+    padding: .2rem .8rem;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .05em;
+    margin-bottom: 2rem;
+  }
+
+  section {
+    margin-bottom: 3rem;
+    scroll-margin-top: 80px;
+  }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 1.1rem;
+    padding-bottom: .6rem;
+    border-bottom: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    letter-spacing: -.02em;
+  }
+  h2 .sec-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent);
+    color: #fff;
+    border-radius: .3rem;
+    font-size: .7rem;
+    font-weight: 700;
+    min-width: 1.6rem;
+    height: 1.6rem;
+    padding: 0 .4rem;
+    font-family: 'Courier New', monospace;
+  }
+
+  p { margin-bottom: .9rem; color: var(--sub); }
+  p:last-child { margin-bottom: 0; }
+
+  /* ── TABLE ── */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 1rem 0;
+    border-radius: .6rem;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 4px rgba(0,0,0,.04);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .84rem;
+  }
+  thead th {
+    background: #f0f5ec;
+    color: var(--text);
+    font-weight: 600;
+    padding: .75rem 1rem;
+    text-align: left;
+    border-bottom: 1.5px solid var(--border);
+    white-space: nowrap;
+    font-size: .8rem;
+    letter-spacing: .02em;
+  }
+  tbody td {
+    padding: .7rem 1rem;
+    color: var(--sub);
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: #f9fcf6; }
+
+  /* ── INFO BOX ── */
+  .infobox {
+    background: var(--accent-lt);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 .5rem .5rem 0;
+    padding: 1rem 1.2rem;
+    margin: 1.2rem 0;
+    font-size: .85rem;
+    color: var(--sub);
+  }
+  .infobox strong { color: var(--accent); }
+
+  .notice-box {
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: .6rem;
+    padding: 1rem 1.2rem;
+    margin: 1.2rem 0;
+    font-size: .85rem;
+    color: var(--sub);
+  }
+  .notice-box strong { color: var(--text); font-weight: 600; }
+
+  /* ── LIST ── */
+  ul.doc-list, ol.doc-list {
+    padding-left: 1.2rem;
+    margin: .6rem 0 .9rem;
+    color: var(--sub);
+    font-size: .9rem;
+  }
+  ul.doc-list li, ol.doc-list li {
+    margin-bottom: .4rem;
+    line-height: 1.7;
+  }
+  ul.doc-list li::marker { color: var(--accent); }
+
+  /* ── CARD ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .9rem;
+    margin: 1rem 0;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: .6rem;
+    padding: 1rem 1.1rem;
+    font-size: .84rem;
+  }
+  .card-title {
+    font-weight: 600;
+    color: var(--text);
+    font-size: .82rem;
+    margin-bottom: .4rem;
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+  }
+  .card-title .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .card p { font-size: .82rem; margin: 0; }
+
+  /* ── CONTACT BOX ── */
+  .contact-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: .75rem;
+    padding: 1.3rem 1.5rem;
+    margin: 1rem 0;
+    box-shadow: 0 1px 6px rgba(0,0,0,.04);
+  }
+  .contact-title {
+    font-family: var(--serif);
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: .8rem;
+    padding-bottom: .5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .contact-row {
+    display: flex;
+    gap: .5rem;
+    align-items: flex-start;
+    font-size: .85rem;
+    color: var(--sub);
+    margin-bottom: .35rem;
+  }
+  .contact-row .cl { font-weight: 600; color: var(--text); min-width: 6rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #14200f;
+    color: rgba(255,255,255,.5);
+    text-align: center;
+    padding: 2rem;
+    font-size: .78rem;
+    line-height: 1.8;
+  }
+  footer strong { color: rgba(255,255,255,.8); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 680px) {
+    .wrapper { grid-template-columns: 1fr; }
+    .toc { position: static; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── HEADER ─── -->
+<header>
+  <div class="logo"><span class="logo-icon">🌳</span>다정한 나무 키우기</div>
+  <div class="header-meta">개인정보처리방침 · 2025년 개정 기준 적용</div>
+</header>
+
+<!-- ─── HERO ─── -->
+<div class="hero">
+  <div class="hero-label">Privacy Policy</div>
+  <h1>개인정보처리방침</h1>
+  <p>다정한 나무 키우기는 이용자의 개인정보를 소중히 여기며<br>「개인정보 보호법」 및 관련 법령을 철저히 준수합니다.</p>
+  <div class="hero-dates">
+    <div class="hero-date-item"><strong>시행일</strong> 2026년 07월 08일</div>
+    <div class="hero-date-item"><strong>근거</strong> 개인정보보호위원회 고시 제2025-4호</div>
+    <div class="hero-date-item"><strong>법령</strong> 개인정보 보호법 제30조</div>
+  </div>
+</div>
+
+<!-- ─── MAIN ─── -->
+<div class="wrapper">
+
+  <!-- TOC -->
+  <nav class="toc">
+    <div class="toc-title">목차</div>
+    <ol>
+      <li><a href="#s1">개인정보 처리 목적 및 수집 항목</a></li>
+      <li><a href="#s2">개인정보 보유 및 이용 기간</a></li>
+      <li><a href="#s3">개인정보의 제3자 제공</a></li>
+      <li><a href="#s4">개인정보 처리 위탁 및 외부 서비스 연동</a></li>
+      <li><a href="#s5">위치기반서비스 안내</a></li>
+      <li><a href="#s6">정보주체의 권리·의무 및 행사방법</a></li>
+      <li><a href="#s7">개인정보의 파기</a></li>
+      <li><a href="#s8">개인정보 안전성 확보 조치</a></li>
+      <li><a href="#s9">자동 수집 장치 및 광고 식별자</a></li>
+      <li><a href="#s10">개인정보 보호책임자</a></li>
+      <li><a href="#s11">권익침해 구제방법</a></li>
+      <li><a href="#s12">처리방침 변경</a></li>
+    </ol>
+  </nav>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <div class="label-pill">「개인정보 보호법」 제30조 · 2025년 4월 개정 지침 반영</div>
+
+    <div class="notice-box">
+      <strong>📌 안내</strong>&nbsp; 다정한 나무 키우기(이하 "앱")는 별도의 회원가입 없이 이용 가능한 서비스입니다. 앱은 자체 서버를 운영하지 않으며, 닉네임·나무 이름·일기·사진·방문 기록 등 이용자가 입력·생성한 모든 정보는 이용자의 기기(단말기) 내부에만 저장됩니다.
+    </div>
+
+    <!-- ── 제1조 ── -->
+    <section id="s1">
+      <h2><span class="sec-num">01</span> 개인정보 처리 목적 및 수집 항목</h2>
+      <p>앱은 「개인정보 보호법」에 따라 서비스 제공을 위해 필요 최소한의 범위에서 개인정보를 수집·이용합니다.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>처리 목적</th>
+              <th>수집 항목</th>
+              <th>수집 근거</th>
+              <th>보유 기간</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>나무 키우기 및 이용자 식별(개인화)</td>
+              <td>닉네임, 나무 이름, 나무 종류</td>
+              <td>정보주체 동의<br>(법 제15조①1)</td>
+              <td>앱 삭제 또는 초기화 시까지<br>(기기 내 보관)</td>
+            </tr>
+            <tr>
+              <td>성장·출석 기록 관리</td>
+              <td>함께한 일수, 방문 기록, 물주기·돌보기 날짜, 친밀도, 함께한(졸업) 나무 이력</td>
+              <td>정당한 이익<br>(법 제15조①6, 서비스 핵심 기능)</td>
+              <td>앱 삭제 또는 초기화 시까지<br>(기기 내 보관)</td>
+            </tr>
+            <tr>
+              <td>일기(다이어리) 작성</td>
+              <td>이용자가 직접 입력한 일기 텍스트</td>
+              <td>정보주체 동의</td>
+              <td>이용자가 삭제하거나 앱을 초기화할 때까지<br>(기기 내 보관, 서버 미전송)</td>
+            </tr>
+            <tr>
+              <td>추억 갤러리(사진) 저장</td>
+              <td>이용자가 캡처한 나무 화면 이미지</td>
+              <td>정보주체 동의</td>
+              <td>이용자가 삭제하거나 앱을 초기화할 때까지<br>(기기 내 보관)</td>
+            </tr>
+            <tr>
+              <td>실제 날씨 연동 나무 키우기</td>
+              <td>이용자가 온보딩 시 직접 선택한 거주 지역(도시명, 위경도 근사값)</td>
+              <td>정보주체 동의(직접 입력)</td>
+              <td>이용자가 변경하거나 앱을 초기화할 때까지<br>(기기 내 캐시만 보관, 서버 미전송)</td>
+            </tr>
+            <tr>
+              <td>보상형 광고 시청에 따른 선물 지급</td>
+              <td>선물함(보상 아이템) 지급 내역</td>
+              <td>정보주체 동의</td>
+              <td>앱 삭제 또는 초기화 시까지<br>(기기 내 보관)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="infobox">
+        <strong>동의 거부 안내:</strong> 닉네임·나무 이름은 서비스의 핵심 기능이므로 미입력 시 서비스 이용이 제한될 수 있습니다. 거주 지역(도시) 선택은 실제 날씨 반영을 위한 항목이며, 선택하지 않거나 별도의 저장된 지역 정보가 없는 경우 서울 지역 기준의 기본 날씨 정보가 제공됩니다. 일기·사진 작성은 선택 사항이며 입력하지 않아도 기본 기능 이용에는 지장이 없습니다.
+      </div>
+    </section>
+
+    <!-- ── 제2조 ── -->
+    <section id="s2">
+      <h2><span class="sec-num">02</span> 개인정보 보유 및 이용 기간</h2>
+      <p>앱은 별도의 회원가입·로그인 절차가 없고 자체 서버도 운영하지 않으므로, 이용자가 입력·생성한 정보는 원칙적으로 이용자의 기기 내부(로컬 저장소)에만 보관되며, 앱을 삭제하거나 앱 내 "초기화" 기능을 실행하면 즉시 파기됩니다.</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>닉네임·나무 정보·성장 기록</div>
+          <p>기기 내 저장소에 보관되며, 서버로 전송되지 않습니다. 이용자가 직접 초기화하거나 앱을 삭제할 때까지 유지됩니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>일기·사진(추억 갤러리)</div>
+          <p>기기 내에만 저장됩니다. 이용자가 개별 삭제하거나 앱을 초기화하면 즉시 파기되며, 이용자가 직접 내보낸 백업 파일은 이용자 본인이 관리합니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>거주 지역(도시명·위경도)</div>
+          <p>온보딩 시 이용자가 직접 선택한 정보로, 날씨 조회 목적으로 그때그때 조회 API에 전송되며, 기기 내 캐시(선택 지역명·좌표)로만 보관됩니다. 앱 서버에는 보관되지 않습니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>선물함(광고 보상) 내역</div>
+          <p>기기 내 저장소에 보관되며, 이용자가 초기화하거나 앱을 삭제할 때까지 유지됩니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 제3조 ── -->
+    <section id="s3">
+      <h2><span class="sec-num">03</span> 개인정보의 제3자 제공</h2>
+      <p>앱은 정보주체의 개인정보를 원칙적으로 제3자에게 제공하지 않습니다. 다만 아래의 경우에는 예외로 합니다.</p>
+      <ul class="doc-list">
+        <li>정보주체로부터 별도의 동의를 받은 경우 (예: 추억 갤러리 사진을 이용자가 직접 카카오톡 등으로 공유하는 경우)</li>
+        <li>법률에 특별한 규정이 있거나 법령상 의무를 준수하기 위하여 불가피한 경우</li>
+        <li>정보주체 또는 법정대리인이 의사표시를 할 수 없는 상태에 있거나 주소불명 등으로 사전 동의를 받을 수 없는 경우로서 명백히 정보주체 또는 제3자의 생명·신체·재산의 이익을 위하여 필요하다고 인정되는 경우</li>
+      </ul>
+      <div class="infobox">
+        현재 앱은 이용자 정보를 별도 계약을 맺은 제3자에게 제공하고 있지 않습니다. 다만 이용자가 온보딩 시 직접 선택한 거주 지역(도시명·위경도)은 날씨 조회를 위해 이용자의 기기에서 외부 오픈 API(제4조 참고)로 직접 전송되며, 회원 식별 없이 익명으로 처리됩니다.
+      </div>
+    </section>
+
+    <!-- ── 제4조 ── -->
+    <section id="s4">
+      <h2><span class="sec-num">04</span> 개인정보 처리 위탁 및 외부 서비스 연동</h2>
+      <p>앱은 자체 서버 없이 이용자의 기기에서 직접 아래의 외부 서비스(오픈 API 및 광고 SDK)를 호출하여 일부 기능을 제공합니다. 이는 전통적 의미의 위탁 계약과는 다르지만, 투명한 안내를 위해 아래와 같이 고지합니다.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>제공받는 자</th>
+              <th>전송(처리) 항목</th>
+              <th>이용 목적</th>
+              <th>비고</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Open-Meteo</td>
+              <td>위도·경도</td>
+              <td>실제 날씨 조회 후 나무 화면에 반영</td>
+              <td>회원가입 불필요, 익명 조회, 앱 서버 경유하지 않음</td>
+            </tr>
+            <tr>
+              <td>OpenStreetMap Nominatim</td>
+              <td>위도·경도</td>
+              <td>대략적인 지역명(도시명) 표시</td>
+              <td>회원가입 불필요, 익명 조회</td>
+            </tr>
+            <tr>
+              <td>Google AdMob (Google LLC)</td>
+              <td>광고 식별자(ADID) 등 기기 정보</td>
+              <td>보상형 광고 게재 및 시청 보상(선물) 지급</td>
+              <td>Google의 별도 개인정보처리방침이 적용됨</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Google AdMob과 관련한 자세한 사항은 Google의 개인정보처리방침(policies.google.com/privacy)에서 확인하실 수 있습니다.</p>
+    </section>
+
+    <!-- ── 제5조 ── -->
+    <section id="s5">
+      <h2><span class="sec-num">05</span> 위치기반서비스 안내</h2>
+      <p>앱은 실제 날씨를 반영해 나무를 키우는 기능을 제공합니다. 이때 사용되는 지역 정보는 원칙적으로 기기 GPS를 통한 자동 위치 추적 방식이 아니라, <strong>이용자가 최초 이용(온보딩) 시 목록에서 직접 선택한 거주 지역(시·군 단위)</strong>을 기준으로 합니다.</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>수집 목적</div>
+          <p>이용자가 선택한 지역을 기준으로 실제 날씨(맑음·비·눈 등)를 조회하여 나무 화면에 반영합니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>수집 항목 및 방법</div>
+          <p>이용자가 온보딩 화면에서 직접 선택한 시·군 이름과 그에 해당하는 위도·경도 근사값. 별도의 위치 권한 동의 절차 없이, 이용자의 선택 행위 자체로 수집됩니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>변경 및 미선택 시 안내</div>
+          <p>지역을 선택하지 않았거나 저장된 지역 정보가 없는 경우, 서울 지역 기준의 기본 날씨 정보가 대신 표시됩니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>보관 및 파기</div>
+          <p>선택한 지역 정보는 앱 서버에 저장되지 않으며, 기기 내 캐시(선택 지역명·좌표)로만 다음 변경 시까지 보관됩니다.</p>
+        </div>
+      </div>
+
+      <div class="infobox">
+        <strong>예외적인 기기 위치 권한 요청:</strong> 과거 버전과의 호환을 위해, 저장된 지역 정보를 찾을 수 없는 극히 예외적인 경우에 한해 앱이 기기의 위치 권한(GPS)을 보조적으로 요청하는 코드가 남아 있을 수 있습니다. 이 경우에도 이용자는 권한 요청을 거부할 수 있으며, 거부 시 서울 지역 기준의 기본 날씨 정보가 제공됩니다. 정상적인 이용 절차(온보딩에서 지역을 선택한 경우)에서는 이 권한 요청이 발생하지 않습니다.
+      </div>
+    </section>
+
+    <!-- ── 제6조 ── -->
+    <section id="s6">
+      <h2><span class="sec-num">06</span> 정보주체의 권리·의무 및 행사방법</h2>
+      <p>정보주체는 앱에 대해 언제든지 다음의 권리를 행사할 수 있습니다.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>권리 종류</th>
+              <th>내용</th>
+              <th>관련 법조항</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>열람 요구</strong></td>
+              <td>앱이 처리하는 본인의 개인정보를 확인할 수 있습니다. (앱 내 "설정" 화면에서 직접 확인 가능)</td>
+              <td>개인정보 보호법 제35조</td>
+            </tr>
+            <tr>
+              <td><strong>정정·삭제 요구</strong></td>
+              <td>닉네임, 일기, 사진 등 처리 중인 개인정보가 사실과 다르거나 불필요한 경우 앱 내에서 직접 정정·삭제하거나 초기화를 요구할 수 있습니다.</td>
+              <td>개인정보 보호법 제36조</td>
+            </tr>
+            <tr>
+              <td><strong>처리정지 요구</strong></td>
+              <td>선택한 거주 지역 정보 삭제 등 개인정보의 처리를 일시적으로 중단하도록 요구할 수 있습니다.</td>
+              <td>개인정보 보호법 제37조</td>
+            </tr>
+            <tr>
+              <td><strong>동의 철회</strong></td>
+              <td>선택한 거주 지역 등 개인정보 수집·이용에 대한 동의를 언제든지 철회(설정에서 지역 재선택·초기화)할 수 있습니다.</td>
+              <td>개인정보 보호법 제37조</td>
+            </tr>
+            <tr>
+              <td><strong>전송 요구</strong></td>
+              <td>이용자는 앱 내 "백업" 기능을 통해 본인의 데이터(닉네임, 나무 기록, 일기, 사진 등)를 파일로 직접 내보내거나 옮길 수 있습니다.</td>
+              <td>개인정보 보호법 제35조의2</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="margin-top:1rem;">권리 행사는 「개인정보 보호법 시행령」 제41조 제1항에 따라 <strong>전자우편</strong>을 통해 하실 수 있으며, 청구 받은 날로부터 <strong>10일 이내</strong>(전송요구의 경우 지체 없이) 조치하겠습니다.</p>
+
+      <ul class="doc-list">
+        <li>만 14세 미만 아동의 경우 법정대리인이 권리를 행사할 수 있습니다.</li>
+        <li>대리인을 통한 권리 행사 시 「개인정보 처리 방법에 관한 고시(제2025-4호)」 별지 제11호 서식의 위임장을 제출하여야 합니다.</li>
+        <li>정보주체의 열람 및 처리정지 요구는 「개인정보 보호법」 제35조 제4항, 제37조 제2항에 의해 제한될 수 있습니다.</li>
+      </ul>
+    </section>
+
+    <!-- ── 제7조 ── -->
+    <section id="s7">
+      <h2><span class="sec-num">07</span> 개인정보의 파기</h2>
+      <p>앱은 보유 목적이 달성되거나 이용자가 삭제·초기화를 요청하는 경우 지체 없이 해당 개인정보를 파기합니다.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>파기 절차</th><th>파기 방법</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>앱 내 "초기화" 실행 시</strong><br>닉네임, 나무 기록, 일기, 사진, 선물함, 위치 캐시 일체 삭제</td>
+              <td>기기 내 저장소(localStorage 등) 데이터 영구 삭제, 복구 불가</td>
+            </tr>
+            <tr>
+              <td><strong>앱 삭제 시</strong><br>기기에 남아있던 모든 데이터 함께 삭제</td>
+              <td>운영체제(OS)의 앱 데이터 삭제 절차에 따름</td>
+            </tr>
+            <tr>
+              <td><strong>이용자가 내보낸 백업 파일</strong><br>이용자 본인이 별도로 보관</td>
+              <td>앱은 백업 파일에 관여하지 않으며, 파일 삭제는 이용자 본인의 관리에 따름</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── 제8조 ── -->
+    <section id="s8">
+      <h2><span class="sec-num">08</span> 개인정보의 안전성 확보 조치</h2>
+      <p>앱은 「개인정보 보호법」 제29조에 따라 다음의 안전성 확보 조치를 취하고 있습니다.</p>
+
+      <ul class="doc-list">
+        <li><strong>개인정보 최소화:</strong> 회원가입·로그인 절차를 두지 않으며, 입력된 정보가 원칙적으로 기기 내에서만 처리되도록 설계하여 서버 전송을 원칙적으로 차단</li>
+        <li><strong>관리적 조치:</strong> 개인정보 처리방침을 통한 처리 현황 공개, 취급 최소화</li>
+        <li><strong>기술적 조치:</strong> 위치정보 등 민감할 수 있는 값은 앱 서버가 아닌 외부 오픈 API 조회에만 사용하고 별도 서버 저장을 하지 않음</li>
+        <li><strong>암호화 조치:</strong> 외부 API 통신 구간 TLS(HTTPS) 암호화 적용</li>
+        <li><strong>이용자 통제권 보장:</strong> 앱 내 백업·복원·초기화 기능을 제공하여 이용자가 본인 데이터를 직접 관리할 수 있도록 함</li>
+      </ul>
+    </section>
+
+    <!-- ── 제9조 ── -->
+    <section id="s9">
+      <h2><span class="sec-num">09</span> 자동 수집 장치 및 광고 식별자</h2>
+      <p>앱은 별도의 자체 분석(Analytics) 도구를 사용하지 않습니다. 다만 보상형 광고 제공을 위해 다음과 같은 정보가 광고 SDK를 통해 처리될 수 있습니다.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>수집 주체</th><th>수집 항목</th><th>이용 목적</th><th>거부 방법</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Google AdMob</td>
+              <td>광고 식별자(ADID), 기기·OS 정보</td>
+              <td>보상형 광고 게재 및 시청 완료에 따른 선물 지급</td>
+              <td>기기 설정 → 광고 개인화 해제, 또는 앱에서 광고 시청 기능을 이용하지 않음</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="infobox">
+        <strong>맞춤형 광고:</strong> 광고 게재는 Google AdMob SDK가 자체적으로 수행하며, 앱 자체는 이용자의 행태정보를 별도로 수집·분석하지 않습니다.
+      </div>
+    </section>
+
+    <!-- ── 제10조 ── -->
+    <section id="s10">
+      <h2><span class="sec-num">10</span> 개인정보 보호책임자</h2>
+      <p>앱은 개인정보 처리에 관한 업무를 총괄하여 책임지고, 정보주체의 불만 처리 및 피해 구제를 위해 아래와 같이 개인정보 보호책임자를 지정합니다.</p>
+
+      <div class="contact-box">
+        <div class="contact-title">개인정보 보호책임자</div>
+        <div class="contact-row"><span class="cl">성 명</span><span>앱 개발자</span></div>
+        <div class="contact-row"><span class="cl">직 책</span><span>개인정보 보호책임자</span></div>
+        <div class="contact-row"><span class="cl">이메일</span><span>realtimeplus00@gmail.com</span></div>
+        <div class="contact-row"><span class="cl">처리 기한</span><span>접수 후 10일 이내 회신</span></div>
+      </div>
+    </section>
+
+    <!-- ── 제11조 ── -->
+    <section id="s11">
+      <h2><span class="sec-num">11</span> 정보주체의 권익침해 구제방법</h2>
+      <p>정보주체는 개인정보 침해로 인한 피해를 구제받기 위해 아래 기관에 분쟁 해결이나 상담 등을 신청할 수 있습니다.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>기관</th><th>연락처</th><th>홈페이지</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>개인정보보호위원회</strong><br>개인정보 침해 신고센터</td>
+              <td>(국번없이) 182</td>
+              <td>privacy.go.kr</td>
+            </tr>
+            <tr>
+              <td><strong>개인정보 분쟁조정위원회</strong></td>
+              <td>(국번없이) 1833-6972</td>
+              <td>www.kopico.go.kr</td>
+            </tr>
+            <tr>
+              <td><strong>대검찰청 사이버범죄수사단</strong></td>
+              <td>(국번없이) 1301</td>
+              <td>www.spo.go.kr</td>
+            </tr>
+            <tr>
+              <td><strong>경찰청 사이버안전국</strong></td>
+              <td>(국번없이) 182</td>
+              <td>cyberbureau.police.go.kr</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── 제12조 ── -->
+    <section id="s12">
+      <h2><span class="sec-num">12</span> 개인정보처리방침 변경</h2>
+      <p>이 개인정보처리방침은 <strong>2026년 07월 08일</strong>부터 적용됩니다.</p>
+      <p>법령 및 방침에 따라 내용이 추가·삭제 또는 수정될 수 있으며, 변경 시 앱 공지사항을 통해 사전 고지합니다. 중요 사항 변경 시에는 시행 <strong>7일 전</strong>, 정보주체의 권리에 중요한 변경(수집 항목, 이용 목적 등)은 시행 <strong>30일 전</strong>에 별도로 고지합니다.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>버전</th><th>시행일</th><th>주요 변경 내용</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>v1.0</td>
+              <td>2026. 07. 08.</td>
+              <td>최초 제정 — 2025년 4월 개인정보보호위원회 개정 지침(고시 제2025-4호) 기준 반영. 위치기반서비스 안내 신설, 외부 오픈 API(Open-Meteo, Nominatim) 및 광고 SDK(Google AdMob) 연동 사항 안내, 이용자 데이터 백업·복원·전송요구권 안내 반영.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <strong>다정한 나무 키우기</strong><br>
+  개인정보처리방침 v1.0 · 시행일 2026년 07월 08일<br>
+  본 방침은 「개인정보 보호법」 제30조 및 개인정보보호위원회 처리방침 작성지침(2025.4. 개정, 고시 제2025-4호)에 따라 작성되었습니다.<br><br>
+  문의 : realtimeplus00@gmail.com
+</footer>
+
+</body>
+</html>
